@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lagoon Hotel – Room Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Sakura Hotel <span>Room service</span></h1>
+    <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Hungry? Order from your room.</h2>
+      <p>Pick your meals, enter your room number, and we bring it to your door.</p>
+    </section>
+
+    <nav id="filters" class="filters" aria-label="Menu categories"></nav>
+    <section id="menu" class="menu"></section>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside id="cart" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your order</h2>
+      <button id="close-cart" aria-label="Close cart">Close</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <p class="total">Total: <strong id="cart-total">KES 0</strong></p>
+
+    <form id="order-form" class="order-form">
+      <label>Your name
+        <input type="text" id="guest-name" required>
+      </label>
+      <label>Room number
+        <input type="text" id="room" required>
+      </label>
+      <label>Notes (optional)
+        <textarea id="notes" rows="2" placeholder="No onions, extra spicy..."></textarea>
+      </label>
+      <p id="form-error" class="error" role="alert"></p>
+      <button type="submit" class="primary">Place order</button>
+    </form>
+
+    <div id="confirmation" class="confirmation" hidden></div>
+  </aside>
+  <div id="overlay" class="overlay" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
